@@ -1,5 +1,6 @@
-﻿
+
 import json
+import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -26,9 +27,10 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000"
-    ],
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://churn-ai-prediction-system.vercel.app"
+],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -62,9 +64,12 @@ except Exception as error:
 # 3. SQLITE PREDICTION HISTORY DATABASE
 # ==========================================
 
-DATABASE_DIR = Path(__file__).resolve().parent / "data"
-DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+if os.environ.get("VERCEL"):
+    DATABASE_DIR = Path("/tmp/churnai")
+else:
+    DATABASE_DIR = Path(__file__).resolve().parent / "data"
 
+DATABASE_DIR.mkdir(parents=True, exist_ok=True)
 DATABASE_PATH = DATABASE_DIR / "prediction_history.db"
 
 
