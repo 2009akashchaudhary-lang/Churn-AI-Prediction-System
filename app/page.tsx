@@ -11,7 +11,7 @@ import { LayoutDashboard, BrainCircuit, Activity, BarChart3, ShieldCheck, FileTe
 
 // Local development URL. For deployment, configure NEXT_PUBLIC_API_URL.
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8002";
+  process.env.NEXT_PUBLIC_API_URL || "https://churn-ai-prediction-system-76l3.vercel.app";
 
 const menu = [
   { name: "Overview", icon: <LayoutDashboard size={18} strokeWidth={1.8} /> },

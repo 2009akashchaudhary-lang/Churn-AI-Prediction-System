@@ -17,7 +17,7 @@ import autoTable from "jspdf-autotable";
 import * as XLSX from "xlsx";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8002";
+  process.env.NEXT_PUBLIC_API_URL || "https://churn-ai-prediction-system-76l3.vercel.app";
 
 const MODEL_METRICS = [
   { model: "Logistic Regression", accuracy: 80.38, precision: 64.76, recall: 57.49, f1: 60.91, rocAuc: 83.57 },
