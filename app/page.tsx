@@ -1,6 +1,6 @@
-"use client";
+﻿"use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ModelPerformance from "../components/ModelPerformance";
 import CustomerAnalytics from "../components/CustomerAnalytics";
 import RetentionStrategy from "../components/RetentionStrategy";
@@ -179,6 +179,7 @@ export default function Home() {
   >([]);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState("");
+  const predictionRequestRef = useRef(0);
 
   const loadAnalytics = useCallback(async (signal?: AbortSignal) => {
     try {
@@ -221,6 +222,8 @@ export default function Home() {
   }, []);
 
   const loadPredictionData = useCallback(async () => {
+    const requestId = ++predictionRequestRef.current;
+
     try {
       setHistoryLoading(true);
       setHistoryError("");
@@ -259,16 +262,23 @@ export default function Home() {
         throw new Error("Unexpected prediction data received from backend.");
       }
 
+      // Ignore older requests if a newer refresh has started.
+      if (requestId !== predictionRequestRef.current) return;
+
       setPredictionSummary(summaryData);
       setPredictionHistory(historyData.records);
     } catch (error) {
+      if (requestId !== predictionRequestRef.current) return;
+
       setHistoryError(
         error instanceof Error
           ? error.message
           : "Unable to load prediction information."
       );
     } finally {
-      setHistoryLoading(false);
+      if (requestId === predictionRequestRef.current) {
+        setHistoryLoading(false);
+      }
     }
   }, []);
 
@@ -1180,6 +1190,7 @@ export default function Home() {
     </main>
   );
 }
+
 
 
 
