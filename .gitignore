@@ -1,0 +1,75 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Python environments and cache
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime logs and local databases
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Local backup files
+*.bak
+*.backup*
+*.before-*-backup
+# Local documentation backup
+README-original-backup.md
+**/*backup*.py
+**/*_backup*.py
+**/*before*.py
+**/*_before*.py
+**/*backup*
+**/*before-*
+**/*_before_*
+**/*-backup*
+**/*_backup*
+/app/backend/
+/app/models/
+/backend/components/ModelPerformance.tsx
